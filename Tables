@@ -1,0 +1,138 @@
+--Person table
+CREATE TABLE Person (
+Person_ID INT   PRIMARY KEY     NOT NULL,
+
+First_Name VARCHAR(15)     NOT NULL,
+Middle_Name VARCHAR(15),
+Last_Name VARCHAR(15)     NOT NULL,
+
+Phone_Number VARCHAR(20)  UNIQUE,
+Email VARCHAR(100) UNIQUE      NOT NULL,
+Birthdate Date  NOT NULL
+);
+
+--Member table 
+CREATE TABLE Member(
+Member_ID INT  PRIMARY KEY NOT NULL,
+Person_ID INT    UNIQUE   REFERENCES Person(Person_ID)  NOT NULL,
+
+Membership_Date DATE,
+Membership_Status VARCHAR(20) CHECK (Membership_Status IN ('Active', 'Suspended', 'Expired', 'Cancelled'))  NOT NULL
+);
+
+--Librarian table
+CREATE TABLE Librarian(
+Librarian_ID INT      PRIMARY KEY    NOT NULL,
+Person_ID INT   UNIQUE  REFERENCES Person(Person_ID)   NOT NULL,
+Role VARCHAR(35)    NOT NULL
+);
+
+--Author table
+CREATE TABLE Author(
+Author_ID INT    PRIMARY KEY   NOT NULL,
+Person_ID INT    UNIQUE   REFERENCES Person(Person_ID)   NOT NULL,
+
+Author_Pen_Name VARCHAR(25)
+);
+
+--Category table
+CREATE TABLE Category(
+Category_ID INT     PRIMARY KEY     NOT NULL,
+Category_Name VARCHAR(35)     NOT NULL,
+Description VARCHAR(1000)
+);
+
+--Fiction table
+CREATE TABLE Fiction(
+Category_ID INT     PRIMARY KEY  REFERENCES Category(Category_ID)   NOT NULL,
+Literary_Style VARCHAR(100)     NOT NULL
+);
+
+--Non_Fiction table
+CREATE TABLE Non_Fiction(
+Category_ID INT     PRIMARY KEY  REFERENCES Category(Category_ID)   NOT NULL,
+Subject_Area VARCHAR(100)     NOT NULL
+);
+
+--Reference Book table
+CREATE TABLE Reference_Book(
+Category_ID INT     PRIMARY KEY  REFERENCES Category(Category_ID)    NOT NULL,
+Edition_Number VARCHAR(100)     NOT NULL
+);
+
+--Publisher table
+CREATE TABLE Publisher(
+Publisher_ID INT      PRIMARY KEY     NOT NULL,
+Publisher_Name VARCHAR(1000)  UNIQUE  NOT NULL,
+Publisher_Email VARCHAR(1000) UNIQUE  NOT NULL,
+Publisher_Phone_Number VARCHAR(20) UNIQUE
+);
+
+--Book Table
+CREATE TABLE Book(
+Book_ID INT     PRIMARY KEY     NOT NULL,
+
+Category_ID INT    REFERENCES Category(Category_ID)     NOT NULL,
+Publisher_ID INT   REFERENCES Publisher(Publisher_ID)   NOT NULL,
+
+
+Title VARCHAR(100)   NOT NULL,
+ISBN VARCHAR(30)  UNIQUE  NOT NULL,
+Publication_Year CHAR(4),
+Available_Copies INT CHECK (Available_Copies >= 0)
+);
+
+--Writes Table
+CREATE TABLE Writes(
+Book_ID INT    REFERENCES Book(Book_ID)    NOT NULL,  
+Author_ID INT    REFERENCES Author(Author_ID)   NOT NULL,
+
+PRIMARY KEY (Book_ID, Author_ID)
+);
+
+--Loan table
+CREATE TABLE Loan(
+Loan_ID INT     PRIMARY KEY     NOT NULL,
+
+Librarian_ID INT      REFERENCES Librarian(Librarian_ID)     NOT NULL,
+Member_ID INT     REFERENCES Member(Member_ID)    NOT NULL,
+Book_ID INT      REFERENCES Book(Book_ID)   NOT NULL,
+
+
+Loan_Date DATE   NOT NULL,
+Due_Date DATE   NOT NULL,
+Return_Date DATE,
+Fine_Amount DECIMAL(10,2) DEFAULT 0 CHECK (Fine_Amount >= 0)
+);
+
+--Reservation table
+CREATE TABLE Reservation(
+Reservation_ID INT   PRIMARY KEY   NOT NULL,
+
+
+Member_ID INT     REFERENCES Member(Member_ID)  NOT NULL,
+Book_ID INT       REFERENCES Book(Book_ID)      NOT NULL,
+
+Reservation_Status VARCHAR(20) CHECK (Reservation_Status IN ('Pending', 'Completed','Cancelled'))        NOT NULL,
+Reservation_Date Date      NOT NULL
+);
+
+--Payment table
+CREATE TABLE Payment(
+Payment_ID INT   PRIMARY KEY    NOT NULL,
+Loan_ID INT    REFERENCES Loan(Loan_ID)   NOT NULL, 
+
+Payment_Method VARCHAR(100)  NOT NULL,
+Payment_Date Date      NOT NULL,
+Payment_Status VARCHAR(50)  CHECK (Payment_Status IN ('Pending', 'Completed','Cancelled'))    NOT NULL,
+Amount DECIMAL(10,2)  CHECK(Amount >=0)  NOT NULL
+);
+
+--Publisher Address table
+CREATE TABLE Publisher_Address(
+Publisher_ID INT   REFERENCES Publisher(Publisher_ID)   NOT NULL,
+Publisher_Address VARCHAR(100)    NOT NULL,
+
+PRIMARY KEY (Publisher_ID, Publisher_Address)
+);
+
