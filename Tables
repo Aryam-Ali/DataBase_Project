@@ -116,8 +116,8 @@ CREATE TABLE Reference_Book(
 
 CREATE TABLE Publisher(
     Publisher_ID INT NOT NULL,
-    Publisher_Name VARCHAR2(1000) UNIQUE NOT NULL,
-    Publisher_Email VARCHAR2(1000) UNIQUE NOT NULL,
+    Publisher_Name VARCHAR2(100) UNIQUE NOT NULL,
+    Publisher_Email VARCHAR2(100) UNIQUE NOT NULL,
     Publisher_Phone_Number VARCHAR2(20) UNIQUE,
 
     CONSTRAINT PK_Publisher PRIMARY KEY (Publisher_ID)
@@ -134,7 +134,8 @@ CREATE TABLE Book(
     Title VARCHAR2(100) NOT NULL,
     ISBN VARCHAR2(30) UNIQUE NOT NULL,
     Publication_Year CHAR(4),
-    Available_Copies NUMBER CHECK (Available_Copies >= 0) NOT NULL,
+    Available_Copies NUMBER 
+            CHECK (Available_Copies >= 0) NOT NULL,
 
     CONSTRAINT PK_Book PRIMARY KEY (Book_ID),
 
