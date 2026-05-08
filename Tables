@@ -184,18 +184,15 @@ CREATE TABLE Loan(
 
     CONSTRAINT FK_Loan_Librarian
         FOREIGN KEY (Librarian_ID)
-        REFERENCES Librarian(Librarian_ID)
-        ON DELETE RESTRICT,
+        REFERENCES Librarian(Librarian_ID),
 
     CONSTRAINT FK_Loan_Member
         FOREIGN KEY (Member_ID)
-        REFERENCES Member(Member_ID)
-        ON DELETE RESTRICT,
+        REFERENCES Member(Member_ID),
 
     CONSTRAINT FK_Loan_Book
         FOREIGN KEY (Book_ID)
         REFERENCES Book(Book_ID)
-        ON DELETE RESTRICT
 );
 
 -- Reservation table
