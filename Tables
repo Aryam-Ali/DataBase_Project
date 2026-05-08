@@ -179,7 +179,8 @@ CREATE TABLE Loan(
     Loan_Date DATE NOT NULL,
     Due_Date DATE NOT NULL,
     Return_Date DATE,
-    Fine_Amount NUMBER(10,2) DEFAULT 0 CHECK (Fine_Amount >= 0),
+    Fine_Amount NUMBER(10,2) DEFAULT 0 
+                CHECK (Fine_Amount >= 0),
 
     CONSTRAINT PK_Loan PRIMARY KEY (Loan_ID),
 
