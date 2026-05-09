@@ -179,8 +179,7 @@ CREATE TABLE Loan(
     Loan_Date DATE NOT NULL,
     Due_Date DATE NOT NULL,
     Return_Date DATE,
-    Fine_Amount NUMBER(10,2) DEFAULT 0 
-                CHECK (Fine_Amount >= 0),
+    Fine_Amount NUMBER(10,2) DEFAULT 0 CHECK (Fine_Amount >= 0),
 
     CONSTRAINT PK_Loan PRIMARY KEY (Loan_ID),
 
@@ -259,3 +258,463 @@ CREATE TABLE Publisher_Address(
         REFERENCES Publisher(Publisher_ID)
         ON DELETE CASCADE
 );
+
+--------------------------------------------------------------------------------
+
+--PERSON
+
+INSERT INTO Person (Person_ID, First_Name, Middle_Name, Last_Name, Phone_Number, Email, Birthdate)
+VALUES (101, 'Sara', 'Ali', 'Ahmed', '0501111111', 'sara@email.com', DATE '2000-01-10');
+
+INSERT INTO Person (Person_ID, First_Name, Middle_Name, Last_Name, Phone_Number, Email, Birthdate)
+VALUES (102, 'Nora', 'Khalid', 'Saad', '0502222222', 'nora@email.com', DATE '1999-03-15');
+
+INSERT INTO Person (Person_ID, First_Name, Middle_Name, Last_Name, Phone_Number, Email, Birthdate)
+VALUES (103, 'Reem', 'Fahad', 'Omar', '0503333333', 'reem@email.com', DATE '2001-06-20');
+
+INSERT INTO Person (Person_ID, First_Name, Middle_Name, Last_Name, Phone_Number, Email, Birthdate)
+VALUES (104, 'Lama', 'Saad', 'Ali', '0504444444', 'lama@email.com', DATE '2002-08-12');
+
+INSERT INTO Person (Person_ID, First_Name, Middle_Name, Last_Name, Phone_Number, Email, Birthdate)
+VALUES (105, 'Huda', 'Mohammed', 'Salem', '0505555555', 'huda@email.com', DATE '1998-11-05');
+
+INSERT INTO Person (Person_ID, First_Name, Middle_Name, Last_Name, Phone_Number, Email, Birthdate)
+VALUES (106, 'Abeer', 'Faisal', 'Khan', '0506666666', 'abeer@email.com', DATE '2000-04-17');
+
+
+
+--MEMBER
+
+INSERT INTO Member (Member_ID, Person_ID, Membership_Date, Membership_Status)
+VALUES (201, 101, DATE '2024-01-01', 'Active');
+
+INSERT INTO Member (Member_ID, Person_ID, Membership_Date, Membership_Status)
+VALUES (202, 102, DATE '2024-02-15', 'Suspended');
+
+INSERT INTO Member (Member_ID, Person_ID, Membership_Date, Membership_Status)
+VALUES (203, 104, DATE '2024-03-20', 'Active');
+
+INSERT INTO Member (Member_ID, Person_ID, Membership_Date, Membership_Status)
+VALUES (204, 105, DATE '2024-04-01', 'Expired');
+
+INSERT INTO Member (Member_ID, Person_ID, Membership_Date, Membership_Status)
+VALUES (205, 103, DATE '2024-05-12', 'Cancelled');
+
+INSERT INTO Member (Member_ID, Person_ID, Membership_Date, Membership_Status)
+VALUES (206, 106, DATE '2024-06-10', 'Active');
+
+
+
+--LIBRARIAN
+
+INSERT INTO Librarian (Librarian_ID, Person_ID, Role)
+VALUES (301, 103, 'Library Manager');
+
+INSERT INTO Librarian (Librarian_ID, Person_ID, Role)
+VALUES (302, 106, 'Assistant Librarian');
+
+INSERT INTO Librarian (Librarian_ID, Person_ID, Role)
+VALUES (303, 101, 'Senior Librarian');
+
+INSERT INTO Librarian (Librarian_ID, Person_ID, Role)
+VALUES (304, 102, 'Archive Manager');
+
+INSERT INTO Librarian (Librarian_ID, Person_ID, Role)
+VALUES (305, 104, 'Reference Librarian');
+
+INSERT INTO Librarian (Librarian_ID, Person_ID, Role)
+VALUES (306, 105, 'Library Assistant');
+
+
+
+--AUTHOR
+
+INSERT INTO Author (Author_ID, Person_ID, Author_Pen_Name)
+VALUES (701, 101, 'S.A Ahmed');
+
+INSERT INTO Author (Author_ID, Person_ID, Author_Pen_Name)
+VALUES (702, 102, 'N.K Saad');
+
+INSERT INTO Author (Author_ID, Person_ID, Author_Pen_Name)
+VALUES (703, 103, 'R.F Omar');
+
+INSERT INTO Author (Author_ID, Person_ID, Author_Pen_Name)
+VALUES (704, 104, 'L.S Ali');
+
+INSERT INTO Author (Author_ID, Person_ID, Author_Pen_Name)
+VALUES (705, 105, 'H.M Salem');
+
+INSERT INTO Author (Author_ID, Person_ID, Author_Pen_Name)
+VALUES (706, 106, 'A.F Khan');
+
+
+
+--CATEGORY
+
+INSERT INTO Category (Category_ID, Category_Name)
+VALUES (401, 'Fiction');
+
+INSERT INTO Category (Category_ID, Category_Name)
+VALUES (402, 'Non-Fiction');
+
+INSERT INTO Category (Category_ID, Category_Name)
+VALUES (403, 'Science');
+
+INSERT INTO Category (Category_ID, Category_Name)
+VALUES (404, 'History');
+
+INSERT INTO Category (Category_ID, Category_Name)
+VALUES (405, 'Reference');
+
+INSERT INTO Category (Category_ID, Category_Name)
+VALUES (406, 'Biography');
+
+
+
+--FICTION
+
+INSERT INTO Fiction (Category_ID, Literary_Style)
+VALUES (401, 'Drama');
+
+INSERT INTO Fiction (Category_ID, Literary_Style)
+VALUES (402, 'Novel');
+
+INSERT INTO Fiction (Category_ID, Literary_Style)
+VALUES (403, 'Poetry');
+
+INSERT INTO Fiction (Category_ID, Literary_Style)
+VALUES (404, 'Mystery');
+
+INSERT INTO Fiction (Category_ID, Literary_Style)
+VALUES (405, 'Sci-Fi');
+
+INSERT INTO Fiction (Category_ID, Literary_Style)
+VALUES (406, 'Fantasy');
+
+
+
+--NON_FICTION
+
+INSERT INTO Non_Fiction (Category_ID, Subject_Area)
+VALUES (401, 'Technology');
+
+INSERT INTO Non_Fiction (Category_ID, Subject_Area)
+VALUES (402, 'Science');
+
+INSERT INTO Non_Fiction (Category_ID, Subject_Area)
+VALUES (403, 'History');
+
+INSERT INTO Non_Fiction (Category_ID, Subject_Area)
+VALUES (404, 'Education');
+
+INSERT INTO Non_Fiction (Category_ID, Subject_Area)
+VALUES (405, 'Psychology');
+
+INSERT INTO Non_Fiction (Category_ID, Subject_Area)
+VALUES (406, 'Biography');
+
+
+
+--REFERENCE_BOOK
+
+INSERT INTO Reference_Book (Category_ID, Edition_Number)
+VALUES (401, '1st Edition');
+
+INSERT INTO Reference_Book (Category_ID, Edition_Number)
+VALUES (402, '2nd Edition');
+
+INSERT INTO Reference_Book (Category_ID, Edition_Number)
+VALUES (403, '3rd Edition');
+
+INSERT INTO Reference_Book (Category_ID, Edition_Number)
+VALUES (404, '4th Edition');
+
+INSERT INTO Reference_Book (Category_ID, Edition_Number)
+VALUES (405, '5th Edition');
+
+INSERT INTO Reference_Book (Category_ID, Edition_Number)
+VALUES (406, '6th Edition');
+
+
+
+--PUBLISHER
+
+INSERT INTO Publisher (Publisher_ID, Publisher_Name, Publisher_Email, Publisher_Phone_Number)
+VALUES (501, 'Pearson', 'pearson@email.com', '0111111111');
+
+INSERT INTO Publisher (Publisher_ID, Publisher_Name, Publisher_Email, Publisher_Phone_Number)
+VALUES (502, 'McGraw Hill', 'mcgraw@email.com', '0222222222');
+
+INSERT INTO Publisher (Publisher_ID, Publisher_Name, Publisher_Email, Publisher_Phone_Number)
+VALUES (503, 'Oxford', 'oxford@email.com', '0333333333');
+
+INSERT INTO Publisher (Publisher_ID, Publisher_Name, Publisher_Email, Publisher_Phone_Number)
+VALUES (504, 'Springer', 'springer@email.com', '0444444444');
+
+INSERT INTO Publisher (Publisher_ID, Publisher_Name, Publisher_Email, Publisher_Phone_Number)
+VALUES (505, 'Elsevier', 'elsevier@email.com', '0555555555');
+
+INSERT INTO Publisher (Publisher_ID, Publisher_Name, Publisher_Email, Publisher_Phone_Number)
+VALUES (506, 'Cambridge', 'cambridge@email.com', '0666666666');
+
+
+
+--BOOK
+
+INSERT INTO Book (Book_ID, Category_ID, Publisher_ID, Title, ISBN, Publication_Year, Available_Copies)
+VALUES (601, 401, 501, 'Database Systems', 'ISBN1001', '2024', 5);
+
+INSERT INTO Book (Book_ID, Category_ID, Publisher_ID, Title, ISBN, Publication_Year, Available_Copies)
+VALUES (602, 402, 502, 'Modern Drama', 'ISBN1002', '2023', 3);
+
+INSERT INTO Book (Book_ID, Category_ID, Publisher_ID, Title, ISBN, Publication_Year, Available_Copies)
+VALUES (603, 403, 503, 'Physics Basics', 'ISBN1003', '2022', 7);
+
+INSERT INTO Book (Book_ID, Category_ID, Publisher_ID, Title, ISBN, Publication_Year, Available_Copies)
+VALUES (604, 404, 504, 'History of Europe', 'ISBN1004', '2021', 4);
+
+INSERT INTO Book (Book_ID, Category_ID, Publisher_ID, Title, ISBN, Publication_Year, Available_Copies)
+VALUES (605, 405, 505, 'English Dictionary', 'ISBN1005', '2020', 10);
+
+INSERT INTO Book (Book_ID, Category_ID, Publisher_ID, Title, ISBN, Publication_Year, Available_Copies)
+VALUES (606, 406, 506, 'Biography of Scientists', 'ISBN1006', '2024', 6);
+
+
+
+--WRITES
+
+INSERT INTO Writes (Book_ID, Author_ID)
+VALUES (601, 701);
+
+INSERT INTO Writes (Book_ID, Author_ID)
+VALUES (602, 702);
+
+INSERT INTO Writes (Book_ID, Author_ID)
+VALUES (603, 703);
+
+INSERT INTO Writes (Book_ID, Author_ID)
+VALUES (604, 704);
+
+INSERT INTO Writes (Book_ID, Author_ID)
+VALUES (605, 705);
+
+INSERT INTO Writes (Book_ID, Author_ID)
+VALUES (606, 706);
+
+
+
+--LOAN
+
+INSERT INTO Loan (Loan_ID, Librarian_ID, Member_ID, Book_ID, Loan_Date, Due_Date, Return_Date, Fine_Amount)
+VALUES (801, 301, 201, 601, DATE '2025-01-20', DATE '2025-01-30', NULL, 0);
+
+INSERT INTO Loan (Loan_ID, Librarian_ID, Member_ID, Book_ID, Loan_Date, Due_Date, Return_Date, Fine_Amount)
+VALUES (802, 302, 202, 602, DATE '2025-02-01', DATE '2025-02-15', DATE '2025-02-14', 0);
+
+INSERT INTO Loan (Loan_ID, Librarian_ID, Member_ID, Book_ID, Loan_Date, Due_Date, Return_Date, Fine_Amount)
+VALUES (803, 303, 203, 603, DATE '2025-03-05', DATE '2025-03-20', NULL, 15);
+
+INSERT INTO Loan (Loan_ID, Librarian_ID, Member_ID, Book_ID, Loan_Date, Due_Date, Return_Date, Fine_Amount)
+VALUES (804, 304, 204, 604, DATE '2025-04-01', DATE '2025-04-15', NULL, 20);
+
+INSERT INTO Loan (Loan_ID, Librarian_ID, Member_ID, Book_ID, Loan_Date, Due_Date, Return_Date, Fine_Amount)
+VALUES (805, 305, 205, 605, DATE '2025-05-01', DATE '2025-05-15', DATE '2025-05-10', 0);
+
+INSERT INTO Loan (Loan_ID, Librarian_ID, Member_ID, Book_ID, Loan_Date, Due_Date, Return_Date, Fine_Amount)
+VALUES (806, 306, 206, 606, DATE '2025-06-01', DATE '2025-06-15', NULL, 30);
+
+
+
+--RESERVATION
+
+INSERT INTO Reservation (Reservation_ID, Member_ID, Book_ID, Reservation_Status, Reservation_Date)
+VALUES (901, 201, 601, 'Pending', DATE '2025-02-01');
+
+INSERT INTO Reservation (Reservation_ID, Member_ID, Book_ID, Reservation_Status, Reservation_Date)
+VALUES (902, 202, 602, 'Completed', DATE '2025-03-10');
+
+INSERT INTO Reservation (Reservation_ID, Member_ID, Book_ID, Reservation_Status, Reservation_Date)
+VALUES (903, 203, 603, 'Cancelled', DATE '2025-03-15');
+
+INSERT INTO Reservation (Reservation_ID, Member_ID, Book_ID, Reservation_Status, Reservation_Date)
+VALUES (904, 204, 604, 'Pending', DATE '2025-04-12');
+
+INSERT INTO Reservation (Reservation_ID, Member_ID, Book_ID, Reservation_Status, Reservation_Date)
+VALUES (905, 205, 605, 'Completed', DATE '2025-05-03');
+
+INSERT INTO Reservation (Reservation_ID, Member_ID, Book_ID, Reservation_Status, Reservation_Date)
+VALUES (906, 206, 606, 'Cancelled', DATE '2025-05-05');
+
+
+
+--PAYMENT
+
+INSERT INTO Payment (Payment_ID, Loan_ID, Payment_Method, Payment_Date, Payment_Status, Amount)
+VALUES (1001, 801, 'Cash', DATE '2025-01-25', 'Completed', 50);
+
+INSERT INTO Payment (Payment_ID, Loan_ID, Payment_Method, Payment_Date, Payment_Status, Amount)
+VALUES (1002, 802, 'Card', DATE '2025-02-10', 'Completed', 25);
+
+INSERT INTO Payment (Payment_ID, Loan_ID, Payment_Method, Payment_Date, Payment_Status, Amount)
+VALUES (1003, 803, 'Cash', DATE '2025-03-18', 'Pending', 15);
+
+INSERT INTO Payment (Payment_ID, Loan_ID, Payment_Method, Payment_Date, Payment_Status, Amount)
+VALUES (1004, 804, 'Card', DATE '2025-04-10', 'Completed', 20);
+
+INSERT INTO Payment (Payment_ID, Loan_ID, Payment_Method, Payment_Date, Payment_Status, Amount)
+VALUES (1005, 805, 'Cash', DATE '2025-05-10', 'Completed', 35);
+
+INSERT INTO Payment (Payment_ID, Loan_ID, Payment_Method, Payment_Date, Payment_Status, Amount)
+VALUES (1006, 806, 'Card', DATE '2025-06-10', 'Pending', 30);
+
+
+
+--PUBLISHER_ADDRESS
+
+INSERT INTO Publisher_Address (Publisher_ID, Publisher_Address)
+VALUES (501, 'Riyadh, Saudi Arabia');
+
+INSERT INTO Publisher_Address (Publisher_ID, Publisher_Address)
+VALUES (502, 'Jeddah, Saudi Arabia');
+
+INSERT INTO Publisher_Address (Publisher_ID, Publisher_Address)
+VALUES (503, 'Dammam, Saudi Arabia');
+
+INSERT INTO Publisher_Address (Publisher_ID, Publisher_Address)
+VALUES (504, 'Makkah, Saudi Arabia');
+
+INSERT INTO Publisher_Address (Publisher_ID, Publisher_Address)
+VALUES (505, 'Madinah, Saudi Arabia');
+
+INSERT INTO Publisher_Address (Publisher_ID, Publisher_Address)
+VALUES (506, 'Taif, Saudi Arabia');
+
+COMMIT;
+
+--------------------------------------------------------------------------------
+
+-- VIEWS
+
+CREATE OR REPLACE VIEW Active_Loans AS
+SELECT 
+    Loan_ID,
+    Member_ID,
+    Book_ID,
+    Loan_Date,
+    Due_Date
+FROM Loan
+WHERE Return_Date IS NULL;
+
+
+CREATE OR REPLACE VIEW Book_Publisher_Details AS
+SELECT 
+    B.Book_ID,
+    B.Title,
+    P.Publisher_Name
+FROM Book B
+JOIN Publisher P
+    ON B.Publisher_ID = P.Publisher_ID;
+
+
+--QUERIES
+
+-- Books that are available
+SELECT 
+    Book_ID,
+    Title,
+    Available_Copies
+FROM Book
+WHERE Available_Copies > 0;
+
+
+-- Number of books per publisher
+SELECT 
+    P.Publisher_Name,
+    COUNT(B.Book_ID) AS Total_Books
+FROM Book B
+JOIN Publisher P
+    ON B.Publisher_ID = P.Publisher_ID
+GROUP BY P.Publisher_Name;
+
+
+
+-- Loans with full member identity 
+SELECT 
+    L.Loan_ID,
+    L.Member_ID,
+    P.First_Name,
+    P.Last_Name,
+    L.Loan_Date,
+    L.Due_Date
+FROM Loan L
+JOIN Member M
+    ON L.Member_ID = M.Member_ID
+JOIN Person P
+    ON M.Person_ID = P.Person_ID;
+
+
+-- using view
+SELECT *
+FROM Active_Loans;
+
+
+-- Books with author details 
+SELECT 
+    B.Title,
+    A.Author_ID,
+    P.First_Name,
+    P.Last_Name,
+    A.Author_Pen_Name
+FROM Book B
+JOIN Writes W
+    ON B.Book_ID = W.Book_ID
+JOIN Author A
+    ON W.Author_ID = A.Author_ID
+JOIN Person P
+    ON A.Person_ID = P.Person_ID;
+
+
+
+-- Retrieves all reservations that are still pending
+SELECT 
+    Reservation_ID,
+    Member_ID,
+    Book_ID,
+    Reservation_Status,
+    Reservation_Date
+FROM Reservation
+WHERE Reservation_Status = 'Pending';
+
+
+
+-- Calculates the total sum of all payments made in the system
+SELECT 
+    SUM(Amount) AS Total_Payments
+FROM Payment;
+
+
+-- Retrieves all loans that currently have a fine greater than 0
+SELECT 
+    Loan_ID,
+    Fine_Amount
+FROM Loan
+WHERE Fine_Amount > 0;
+
+--------------------------------------------------------------------------------
+
+SELECT * FROM Person;
+SELECT * FROM Member;
+SELECT * FROM Librarian;
+SELECT * FROM Author;
+SELECT * FROM Category;
+SELECT * FROM Fiction;
+SELECT * FROM Non_Fiction;
+SELECT * FROM Reference_Book;
+SELECT * FROM Publisher;
+SELECT * FROM Book;
+SELECT * FROM Writes;
+SELECT * FROM Loan;
+SELECT * FROM Reservation;
+SELECT * FROM Payment;
+SELECT * FROM Publisher_Address;
+
