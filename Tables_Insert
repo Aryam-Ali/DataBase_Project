@@ -1,4 +1,4 @@
--PERSON
+--PERSON
 
 INSERT INTO Person (Person_ID, First_Name, Middle_Name, Last_Name, Phone_Number, Email, Birthdate)
 VALUES (101, 'Sara', 'Ali', 'Ahmed', '0501111111', 'sara@email.com', DATE '2000-01-10');
@@ -34,6 +34,12 @@ VALUES (203, 104, DATE '2024-03-20', 'Active');
 INSERT INTO Member (Member_ID, Person_ID, Membership_Date, Membership_Status)
 VALUES (204, 105, DATE '2024-04-01', 'Expired');
 
+INSERT INTO Member (Member_ID, Person_ID, Membership_Date, Membership_Status)
+VALUES (205, 103, DATE '2024-05-12', 'Cancelled');
+
+INSERT INTO Member (Member_ID, Person_ID, Membership_Date, Membership_Status)
+VALUES (206, 106, DATE '2024-06-10', 'Active');
+
 
 
 --LIBRARIAN
@@ -44,6 +50,18 @@ VALUES (301, 103, 'Library Manager');
 INSERT INTO Librarian (Librarian_ID, Person_ID, Role)
 VALUES (302, 106, 'Assistant Librarian');
 
+INSERT INTO Librarian (Librarian_ID, Person_ID, Role)
+VALUES (303, 101, 'Senior Librarian');
+
+INSERT INTO Librarian (Librarian_ID, Person_ID, Role)
+VALUES (304, 102, 'Archive Manager');
+
+INSERT INTO Librarian (Librarian_ID, Person_ID, Role)
+VALUES (305, 104, 'Reference Librarian');
+
+INSERT INTO Librarian (Librarian_ID, Person_ID, Role)
+VALUES (306, 105, 'Library Assistant');
+
 
 
 --AUTHOR
@@ -52,7 +70,19 @@ INSERT INTO Author (Author_ID, Person_ID, Author_Pen_Name)
 VALUES (701, 101, 'S.A Ahmed');
 
 INSERT INTO Author (Author_ID, Person_ID, Author_Pen_Name)
-VALUES (702, 105, 'H.M Salem');
+VALUES (702, 102, 'N.K Saad');
+
+INSERT INTO Author (Author_ID, Person_ID, Author_Pen_Name)
+VALUES (703, 103, 'R.F Omar');
+
+INSERT INTO Author (Author_ID, Person_ID, Author_Pen_Name)
+VALUES (704, 104, 'L.S Ali');
+
+INSERT INTO Author (Author_ID, Person_ID, Author_Pen_Name)
+VALUES (705, 105, 'H.M Salem');
+
+INSERT INTO Author (Author_ID, Person_ID, Author_Pen_Name)
+VALUES (706, 106, 'A.F Khan');
 
 
 
@@ -73,6 +103,9 @@ VALUES (404, 'History');
 INSERT INTO Category (Category_ID, Category_Name)
 VALUES (405, 'Reference');
 
+INSERT INTO Category (Category_ID, Category_Name)
+VALUES (406, 'Biography');
+
 
 
 --FICTION
@@ -80,25 +113,64 @@ VALUES (405, 'Reference');
 INSERT INTO Fiction (Category_ID, Literary_Style)
 VALUES (401, 'Drama');
 
+INSERT INTO Fiction (Category_ID, Literary_Style)
+VALUES (402, 'Novel');
+
+INSERT INTO Fiction (Category_ID, Literary_Style)
+VALUES (403, 'Poetry');
+
+INSERT INTO Fiction (Category_ID, Literary_Style)
+VALUES (404, 'Mystery');
+
+INSERT INTO Fiction (Category_ID, Literary_Style)
+VALUES (405, 'Sci-Fi');
+
+INSERT INTO Fiction (Category_ID, Literary_Style)
+VALUES (406, 'Fantasy');
+
 
 
 --NON_FICTION
 
 INSERT INTO Non_Fiction (Category_ID, Subject_Area)
-VALUES (402, 'Technology');
+VALUES (401, 'Technology');
 
 INSERT INTO Non_Fiction (Category_ID, Subject_Area)
-VALUES (403, 'Physics');
+VALUES (402, 'Science');
 
 INSERT INTO Non_Fiction (Category_ID, Subject_Area)
-VALUES (404, 'World History');
+VALUES (403, 'History');
+
+INSERT INTO Non_Fiction (Category_ID, Subject_Area)
+VALUES (404, 'Education');
+
+INSERT INTO Non_Fiction (Category_ID, Subject_Area)
+VALUES (405, 'Psychology');
+
+INSERT INTO Non_Fiction (Category_ID, Subject_Area)
+VALUES (406, 'Biography');
 
 
 
 --REFERENCE_BOOK
 
 INSERT INTO Reference_Book (Category_ID, Edition_Number)
-VALUES (405, '3rd Edition');
+VALUES (401, '1st Edition');
+
+INSERT INTO Reference_Book (Category_ID, Edition_Number)
+VALUES (402, '2nd Edition');
+
+INSERT INTO Reference_Book (Category_ID, Edition_Number)
+VALUES (403, '3rd Edition');
+
+INSERT INTO Reference_Book (Category_ID, Edition_Number)
+VALUES (404, '4th Edition');
+
+INSERT INTO Reference_Book (Category_ID, Edition_Number)
+VALUES (405, '5th Edition');
+
+INSERT INTO Reference_Book (Category_ID, Edition_Number)
+VALUES (406, '6th Edition');
 
 
 
@@ -110,24 +182,39 @@ VALUES (501, 'Pearson', 'pearson@email.com', '0111111111');
 INSERT INTO Publisher (Publisher_ID, Publisher_Name, Publisher_Email, Publisher_Phone_Number)
 VALUES (502, 'McGraw Hill', 'mcgraw@email.com', '0222222222');
 
+INSERT INTO Publisher (Publisher_ID, Publisher_Name, Publisher_Email, Publisher_Phone_Number)
+VALUES (503, 'Oxford', 'oxford@email.com', '0333333333');
+
+INSERT INTO Publisher (Publisher_ID, Publisher_Name, Publisher_Email, Publisher_Phone_Number)
+VALUES (504, 'Springer', 'springer@email.com', '0444444444');
+
+INSERT INTO Publisher (Publisher_ID, Publisher_Name, Publisher_Email, Publisher_Phone_Number)
+VALUES (505, 'Elsevier', 'elsevier@email.com', '0555555555');
+
+INSERT INTO Publisher (Publisher_ID, Publisher_Name, Publisher_Email, Publisher_Phone_Number)
+VALUES (506, 'Cambridge', 'cambridge@email.com', '0666666666');
+
 
 
 --BOOK
 
 INSERT INTO Book (Book_ID, Category_ID, Publisher_ID, Title, ISBN, Publication_Year, Available_Copies)
-VALUES (601, 402, 501, 'Database Systems', 'ISBN1001', '2024', 5);
+VALUES (601, 401, 501, 'Database Systems', 'ISBN1001', '2024', 5);
 
 INSERT INTO Book (Book_ID, Category_ID, Publisher_ID, Title, ISBN, Publication_Year, Available_Copies)
-VALUES (602, 401, 501, 'Modern Drama', 'ISBN1002', '2023', 3);
+VALUES (602, 402, 502, 'Modern Drama', 'ISBN1002', '2023', 3);
 
 INSERT INTO Book (Book_ID, Category_ID, Publisher_ID, Title, ISBN, Publication_Year, Available_Copies)
-VALUES (603, 403, 502, 'Physics Basics', 'ISBN1003', '2022', 7);
+VALUES (603, 403, 503, 'Physics Basics', 'ISBN1003', '2022', 7);
 
 INSERT INTO Book (Book_ID, Category_ID, Publisher_ID, Title, ISBN, Publication_Year, Available_Copies)
-VALUES (604, 404, 502, 'History of Europe', 'ISBN1004', '2021', 4);
+VALUES (604, 404, 504, 'History of Europe', 'ISBN1004', '2021', 4);
 
 INSERT INTO Book (Book_ID, Category_ID, Publisher_ID, Title, ISBN, Publication_Year, Available_Copies)
-VALUES (605, 405, 501, 'English Dictionary', 'ISBN1005', '2020', 10);
+VALUES (605, 405, 505, 'English Dictionary', 'ISBN1005', '2020', 10);
+
+INSERT INTO Book (Book_ID, Category_ID, Publisher_ID, Title, ISBN, Publication_Year, Available_Copies)
+VALUES (606, 406, 506, 'Biography of Scientists', 'ISBN1006', '2024', 6);
 
 
 
@@ -137,13 +224,19 @@ INSERT INTO Writes (Book_ID, Author_ID)
 VALUES (601, 701);
 
 INSERT INTO Writes (Book_ID, Author_ID)
-VALUES (602, 701);
+VALUES (602, 702);
 
 INSERT INTO Writes (Book_ID, Author_ID)
-VALUES (603, 702);
+VALUES (603, 703);
 
 INSERT INTO Writes (Book_ID, Author_ID)
-VALUES (604, 702);
+VALUES (604, 704);
+
+INSERT INTO Writes (Book_ID, Author_ID)
+VALUES (605, 705);
+
+INSERT INTO Writes (Book_ID, Author_ID)
+VALUES (606, 706);
 
 
 
@@ -156,20 +249,38 @@ INSERT INTO Loan (Loan_ID, Librarian_ID, Member_ID, Book_ID, Loan_Date, Due_Date
 VALUES (802, 302, 202, 602, DATE '2025-02-01', DATE '2025-02-15', DATE '2025-02-14', 0);
 
 INSERT INTO Loan (Loan_ID, Librarian_ID, Member_ID, Book_ID, Loan_Date, Due_Date, Return_Date, Fine_Amount)
-VALUES (803, 301, 203, 603, DATE '2025-03-05', DATE '2025-03-20', NULL, 15);
+VALUES (803, 303, 203, 603, DATE '2025-03-05', DATE '2025-03-20', NULL, 15);
+
+INSERT INTO Loan (Loan_ID, Librarian_ID, Member_ID, Book_ID, Loan_Date, Due_Date, Return_Date, Fine_Amount)
+VALUES (804, 304, 204, 604, DATE '2025-04-01', DATE '2025-04-15', NULL, 20);
+
+INSERT INTO Loan (Loan_ID, Librarian_ID, Member_ID, Book_ID, Loan_Date, Due_Date, Return_Date, Fine_Amount)
+VALUES (805, 305, 205, 605, DATE '2025-05-01', DATE '2025-05-15', DATE '2025-05-10', 0);
+
+INSERT INTO Loan (Loan_ID, Librarian_ID, Member_ID, Book_ID, Loan_Date, Due_Date, Return_Date, Fine_Amount)
+VALUES (806, 306, 206, 606, DATE '2025-06-01', DATE '2025-06-15', NULL, 30);
 
 
 
 --RESERVATION
 
 INSERT INTO Reservation (Reservation_ID, Member_ID, Book_ID, Reservation_Status, Reservation_Date)
-VALUES (901, 202, 602, 'Pending', DATE '2025-02-01');
+VALUES (901, 201, 601, 'Pending', DATE '2025-02-01');
 
 INSERT INTO Reservation (Reservation_ID, Member_ID, Book_ID, Reservation_Status, Reservation_Date)
-VALUES (902, 203, 604, 'Completed', DATE '2025-03-10');
+VALUES (902, 202, 602, 'Completed', DATE '2025-03-10');
 
 INSERT INTO Reservation (Reservation_ID, Member_ID, Book_ID, Reservation_Status, Reservation_Date)
-VALUES (903, 204, 605, 'Cancelled', DATE '2025-03-15');
+VALUES (903, 203, 603, 'Cancelled', DATE '2025-03-15');
+
+INSERT INTO Reservation (Reservation_ID, Member_ID, Book_ID, Reservation_Status, Reservation_Date)
+VALUES (904, 204, 604, 'Pending', DATE '2025-04-12');
+
+INSERT INTO Reservation (Reservation_ID, Member_ID, Book_ID, Reservation_Status, Reservation_Date)
+VALUES (905, 205, 605, 'Completed', DATE '2025-05-03');
+
+INSERT INTO Reservation (Reservation_ID, Member_ID, Book_ID, Reservation_Status, Reservation_Date)
+VALUES (906, 206, 606, 'Cancelled', DATE '2025-05-05');
 
 
 
@@ -184,6 +295,15 @@ VALUES (1002, 802, 'Card', DATE '2025-02-10', 'Completed', 25);
 INSERT INTO Payment (Payment_ID, Loan_ID, Payment_Method, Payment_Date, Payment_Status, Amount)
 VALUES (1003, 803, 'Cash', DATE '2025-03-18', 'Pending', 15);
 
+INSERT INTO Payment (Payment_ID, Loan_ID, Payment_Method, Payment_Date, Payment_Status, Amount)
+VALUES (1004, 804, 'Card', DATE '2025-04-10', 'Completed', 20);
+
+INSERT INTO Payment (Payment_ID, Loan_ID, Payment_Method, Payment_Date, Payment_Status, Amount)
+VALUES (1005, 805, 'Cash', DATE '2025-05-10', 'Completed', 35);
+
+INSERT INTO Payment (Payment_ID, Loan_ID, Payment_Method, Payment_Date, Payment_Status, Amount)
+VALUES (1006, 806, 'Card', DATE '2025-06-10', 'Pending', 30);
+
 
 
 --PUBLISHER_ADDRESS
@@ -192,9 +312,18 @@ INSERT INTO Publisher_Address (Publisher_ID, Publisher_Address)
 VALUES (501, 'Riyadh, Saudi Arabia');
 
 INSERT INTO Publisher_Address (Publisher_ID, Publisher_Address)
-VALUES (501, 'Jeddah, Saudi Arabia');
+VALUES (502, 'Jeddah, Saudi Arabia');
 
 INSERT INTO Publisher_Address (Publisher_ID, Publisher_Address)
-VALUES (502, 'Dammam, Saudi Arabia');
+VALUES (503, 'Dammam, Saudi Arabia');
+
+INSERT INTO Publisher_Address (Publisher_ID, Publisher_Address)
+VALUES (504, 'Makkah, Saudi Arabia');
+
+INSERT INTO Publisher_Address (Publisher_ID, Publisher_Address)
+VALUES (505, 'Madinah, Saudi Arabia');
+
+INSERT INTO Publisher_Address (Publisher_ID, Publisher_Address)
+VALUES (506, 'Taif, Saudi Arabia');
 
 COMMIT;
